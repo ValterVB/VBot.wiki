@@ -2,11 +2,55 @@
 To generate list you must use a <code>ListGenerator class</code><br />
 <code>ListGenerator lg = new ListGenerator();</code>
 
-=== Wikidata query ===
-<code>List<string> chunks = lg.WDQ(Wdq, chunk);</code><br />
-<code>Wdq</code> is the query like expained in [https://wdq.wmflabs.org/api_documentation.html API documentation]<br />
-<code>chunk</code> is the max dimension of chunk normally 500 for flagged BOT and administrator, 50 for other user<br />
-<code>return</code> return a list of string. Every string is composted by entity id separated by <code>|</code> (ex.Q42|Q78|P31) Every string have max chunk entity<br />
-Example: <br />
+== Wikidata query ==
+<code>List<string> WDQ(string WDQ, int Chunk=0)</code>
+* <code>WDQ</code> is the query like expained in [https://wdq.wmflabs.org/api_documentation.html API documentation]<sub>(external link)</sub>
+* <code>Chunk</code> is the max dimension of chunk. 0 mean no limit.
+* return a list of string. Every string is composed by entity id separated by <code>|</code> (ex.<code>Q42|Q78|P31</code>) Every string have max <code>chunk</code> entity<br />
+
+'''Example''' <br />
 <code>ListGenerator lg = new ListGenerator();</code><br />
 <code>List<string> chunks = lg.WDQ("claim[171:10630160]", 5);</code><br/>
+
+== Catscan 2 ==
+<code>List<string> CatScan (string Lang, string Project, string Cat, string negCat, string yesTemplate, string anyTemplate, string noTemplate, ReturnType Return, bool NoItem=false, int Chunk=0)</code>
+* <code>Lang</code> The language of the wiki (ex. it or en etc.)
+* <code>Project</code> The Mediawiki project (ex. wikipedia, wikinews)
+* <code>Cat</code> List of category separated by <code>|</code>. Pages have these categories
+* <code>negCat</code> List of category separated by <code>|</code>. Pages don't have these categories
+* <code>yesTemplate</code> List of template separated by <code>|</code>. Pages have all these templates
+* <code>anyTemplate</code> List of template separated by <code>|</code>. Pages have at least one of these templates
+* <code>noTemplate</code> List of template separated by <code>|</code>. Pages don't have these templates
+* <code>Return</code> Item return a list of entity, Page return a list of page
+* <code>NoItem</code> false return all, true return only page without item (work only with Return=page)
+* <code>Chunk</code> is the max dimension of chunk. 0 mean no limit.
+* return a list of string. Every string is composed by entity id or page title, separated by <code>|</code> (ex.<code>Q42|Q78|P31</code>) Every string have max <code>chunk</code> entity<br />
+
+'''Example''' <br />
+<code>ListGenerator lg = new ListGenerator();</code><br />
+<code>List<string> chunks = lg.CatScan("it", "wikipedia", "Film del 1930|Film del 1931", "", "Film", "", "",ListGenerator.ReturnType.Item);</code><br/>
+
+== Quick intersection ==
+<code>List<string> QuickIntersection(string Lang, string Category, int Depth, bool NoItem, ReturnType Return, int Chunk = 0)</code>
+* <code>Lang</code> The language of the wiki (ex. it or en etc.)
+* <code>Category</code> Name of category (TODO: Modifiy to use more category and other project)
+* <code>Depth</code> 0 means no subcategories
+* <code>NoItem</code> false return all, true return only page without item
+* <code>Return</code> Item return a list of entity, Page return a list of page
+* <code>Chunk</code> is the max dimension of chunk. 0 mean no limit. Actually max limit is 100 000
+* return a list of string. Every string is composed by entity id or page title, separated by <code>|</code> (ex.<code>Q42|Q78|P31</code>) Every string have max <code>chunk</code> entity<br />
+
+'''Example''' <br />
+<code>ListGenerator lg = new ListGenerator();</code><br />
+<code>List<string> chunks=lg.QuickIntersection("it", "Film del 1930", 0, false, ListGenerator.ReturnType.Item, 10);</code><br/>
+
+== Whats Linsk Here ==
+<code>string[] WhatsLinskHereWDQ(string Item, WikimediaAPI WD, string Continue = "", int Max = 5000)</code>
+* <code>Item</code> Q number to use with "Whats link here" (ex.  Q42)
+* <code>WD</code> A WikimediaAPI object
+* <code>Continue</code> Continue parameter for get the next portion of the data
+* <code>Max</code> set max result for page
+* retur an array of string. Index 0 is continue parameter, index 1 is the list of item separated by <code>|</code>
+
+'''Example''' <br />
+TODO
