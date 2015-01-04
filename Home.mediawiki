@@ -6,7 +6,7 @@ Bot to read and edit [https://www.wikidata.org Wikidata] and Wikipedia.
 * Can read and write entity with all datatype on Wikidata
 * Can read and write page on all Wiki project
 * Can read parameter from template on wiki page
-* Can create list using (see [[List Generator]] for detauil])
+* Can create list using [[List Generator]] using:
 ** [https://wdq.wmflabs.org/ Wikidata query]
 ** [http://tools.wmflabs.org/catscan2/catscan2.php Catscan 2]
 ** [http://tools.wmflabs.org/quick-intersection/index.php Quick intersection]
