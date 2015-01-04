@@ -11,3 +11,6 @@ Bot to read and edit [https://www.wikidata.org Wikidata]<sub>(external link)</su
 ** [http://tools.wmflabs.org/catscan2/catscan2.php Catscan 2]<sub>(external link)</sub>
 ** [http://tools.wmflabs.org/quick-intersection/index.php Quick intersection]<sub>(external link)</sub>
 ** [https://www.wikidata.org/wiki/Special:WhatLinksHere/Q42 Whats Linsk Here] on Wikidata<sub>(external link)</sub>
+
+== Class ==
+[[List Generator]]
