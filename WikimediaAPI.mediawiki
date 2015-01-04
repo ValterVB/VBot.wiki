@@ -1,0 +1,51 @@
+This is the class to manage all the API request.
+
+== Constructor ==
+<code>WikimediaAPI(string Site, string User, string Password)</code>
+* <code>Site</code> Mediawiki site (ex. https://it.wikipedia.org or https://www.wikidata.org etc.)
+* <code>User</code> Login user
+* <code>Password</code> Login password
+'''Example''' <br />
+<code>WikimediaAPI WD = new WikimediaAPI("https://www.wikidata.org", "User", "Password");</code>
+
+== Load ==
+<code>string LoadWD(string Entities, LoadTypeWD Type = LoadTypeWD.All)</code><br/>
+* <code>Entities</code> String with entity id separated by <code>|</code> (ex. Q45|P38|Q60)
+* <code>Type</code> What retrieve (ex. only label or description or all
+* return JSON string of entities
+This function use API <code>wbgetentities&format=json&redirects=yes</code>.<br/><br/>
+
+<code>string LoadWD(string Site, string Pages, LoadTypeWD Type = LoadTypeWD.All)</code><br/>
+* <code>Site</code> Wikimedia site (ex. itwiki or itwikiquote)
+* <code>Pages</code> String with page title separated by <code>|</code> (ex. London|Berlin)
+* <code>Type</code> What retrieve (ex. only label or description or all)
+* return JSON string of entities
+This function use API <code>wbgetentities&format=json&redirects=yes</code>.<br/><br/>
+
+<code>string LoadWP(string Pages)</code>
+* <code>Pages</code>String with page title separated by <code>|</code> (ex. London|Berlin)
+* return JSON string of the pages.
+This function use API <code>wbgetentities&format=json&redirects=yes</code>.<br/><br/>
+
+== Edit ==
+<code>string EditEntity(string id, Dictionary<string, string> links, Dictionary<string, string> labels, Dictionary<string, string> descriptions, Dictionary<string, List<string>> aliases, List<Claim> claims, string summary)</code><br/><br/>
+* <code>id</code> entity id (ex. Q564), empty string to create a new entity.
+* <code>links</code> Dictionary with sitelinks
+* <code>labels</code> Dictionary with labels
+* <code>descriptions</code> Dictionary with descriptions
+* <code>aliases</code> Dictionary with aliases
+* <code>claims</code> List of claims
+* <code>summary</code> Comment of the edit, empty string to auto description
+This function use API <code>wbeditentity</code>.<br/><br/>
+
+<code>string SetBadge(string Item, string Sitelink, string Badge)</code>
+* <code>Item</code>entity id (ex. Q564)
+* <code>Sitelink</code>Sitelink where to add the badge (ex. itwiki)
+* <code>Badge</code>Item of the badge, empty string to delete badge
+This function use API <code>wbsetsitelink</code>.<br/><br/>
+
+<code>string SavePage(string Page, string Text, string Summary)</code>
+* <code>Page</code>Title of the page
+* <code>Text</code>ext to be saved
+* <code>Summary</code> Comment of the edit
+This function use API <code>edit</code>. Creates a new page if doesn't exist.<br/><br/>
