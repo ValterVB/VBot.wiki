@@ -19,3 +19,6 @@ Bot to read and edit [https://www.wikidata.org Wikidata]<sub>(external link)</su
 * [[Entities]]
 * [[Utility]]
 * [[Pages]]
+
+== Examples ==
+* [[Wikidata edit 1]]
