@@ -1,0 +1,12 @@
+== General ==
+To generate list you must use a <code>ListGenerator class</code><br />
+<code>ListGenerator lg = new ListGenerator();</code>
+
+=== Wikidata query ===
+<code>List<string> chunks = lg.WDQ(Wdq, chunk);</code><br />
+<code>Wdq</code> is the query like expained in [https://wdq.wmflabs.org/api_documentation.html API documentation]<br />
+<code>chunk</code> is the max dimension of chunk normally 500 for flagged BOT and administrator, 50 for other user<br />
+<code>return</code> return a list of string. Every string is composted by entity id separated by <code>|</code> (ex.Q42|Q78|P31) Every string have max chunk entity<br />
+Example: <br />
+<code>ListGenerator lg = new ListGenerator();</code><br />
+<code>List<string> chunks = lg.WDQ("claim[171:10630160]", 5);</code><br/>
