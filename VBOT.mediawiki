@@ -1,4 +1,3 @@
-= VBot =
 == Overview ==
 Bot to read and edit [https://www.wikidata.org Wikidata] and Wikipedia. 
 
